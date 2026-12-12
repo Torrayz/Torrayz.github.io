@@ -1,49 +1,73 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f0e7"><meta name="description" content="Jelajahi resep, cerita daerah, dan inspirasi memasak dari seluruh Nusantara bersama MADURA STORE.">
-  <meta property="og:title" content="MADURA STORE — Cerita di Setiap Rasa"><meta property="og:description" content="Temukan rasa, temukan rumah. Jelajahi resep Nusantara.">
-  <title>MADURA STORE — Cerita di Setiap Rasa</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles.css">
-</head>
-<body>
-  <div class="announcement"><span>✳</span> MERAYAKAN RASA NUSANTARA <span>✳</span> DARI DAPUR UNTUK CERITA</div>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Madura Store beranda"><span class="brand-mark">M.</span><span class="brand-name">MADURA <small>STORE · KULINER NUSANTARA</small></span></a>
-    <nav class="main-nav" id="mainNav"><a href="#jelajah">Jelajahi</a><a href="#dapur">Dapur Pintar</a><a href="#cerita">Cerita Kami</a></nav>
-    <div class="header-actions"><button class="header-icon" id="openFavorites" aria-label="Resep favorit">♡ <span id="favoriteCount">0</span></button><button class="header-icon" id="openShopping" aria-label="Daftar belanja">▤ <span id="shoppingCount">0</span></button><a class="admin-link" href="admin.html">Studio ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button></div>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">RASA YANG PUNYA CERITA <span>— EST. 2024</span></p>
-        <h1>Temukan rasa,<br><em>temukan rumah.</em></h1>
-        <p class="hero-description">Perjalanan kecil menyusuri kekayaan kuliner Indonesia. Resep rumahan, cerita daerah, dan inspirasi untuk meja makanmu.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#jelajah">Jelajahi resep <span>↗</span></a><a class="text-action" href="#dapur">Masak dari isi kulkas <span>↓</span></a></div>
-        <div class="hero-footnote"><span class="spark">✳</span> Dikurasi dengan rasa ingin tahu. Dibagikan dengan hati.</div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f5ed">
+    <meta name="description" content="Dari nasi goreng sampai pepes ayam. Temukan resep Nusantara, masak dari bahan yang ada, dan simpan daftar belanjamu di Madura Store.">
+    <meta property="og:title" content="Madura Store — Rasa yang akrab. Cerita yang baru.">
+    <meta property="og:description" content="Jurnal resep Nusantara untuk dapur sehari-hari. Cari, simpan, dan mulai memasak.">
+    <meta property="og:type" content="website">
+    <title>Madura Store — Rasa yang akrab. Cerita yang baru.</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/dm-serif-display-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#jelajah">Langsung ke resep</a>
+    <div class="announcement"><span>SEBUAH CATATAN RASA NUSANTARA</span><span class="announcement-right">DARI DAPUR, UNTUK RUMAH <span aria-hidden="true">✳</span></span></div>
+    <header class="site-header">
+      <a class="brand" href="#beranda" aria-label="Madura Store — beranda"><span class="brand-mark" aria-hidden="true">m.</span><span>madura store<small>JURNAL RASA NUSANTARA</small></span></a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama"><a href="#jelajah">Jelajah resep</a><a href="#dapur">Isi dapurmu</a><a href="#cerita">Cerita kami</a></nav>
+      <div class="header-actions">
+        <button class="icon-button" id="openFavorites" type="button" aria-label="Lihat resep tersimpan" aria-pressed="false"><span data-icon="heart"></span><span id="favoriteCount" class="counter">0</span></button>
+        <button class="shopping-trigger" id="openShopping" type="button"><span data-icon="bag"></span><span class="shopping-label">Daftar belanja</span><span id="shoppingCount" class="counter">0</span></button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mainNav"><span data-icon="menu"></span></button>
       </div>
-      <div class="hero-visual reveal"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=85" alt="Hidangan lezat tersaji di meja makan" fetchpriority="high"></div><div class="photo-caption">DARI DAPUR NUSANTARA <b>01 / 05</b></div><div class="round-stamp">RASA<br>ASLI<br>✳</div><div class="hero-index">01—05</div></div>
-    </section>
-    <div class="ticker" aria-hidden="true"><div>MASAK DENGAN HATI <span>✳</span> CERITA DI SETIAP RASA <span>✳</span> WARISAN NUSANTARA <span>✳</span> MASAK DENGAN HATI <span>✳</span> CERITA DI SETIAP RASA <span>✳</span></div></div>
-    <section class="section recipes-section" id="jelajah">
-      <div class="section-heading reveal"><div><p class="eyebrow">DARI KOMPILASI DAPUR KAMI</p><h2>Yang ingin kamu<br><em>cicipi hari ini?</em></h2></div><p>Temukan hidangan yang sederhana, akrab, dan selalu punya cerita. Pilih satu, lalu mulai petualangan rasa.</p></div>
-      <div class="catalogue-toolbar"><label class="search-box"><span>⌕</span><input id="recipeSearch" type="search" placeholder="Cari makanan, daerah, atau bahan..." autocomplete="off"><kbd>⌘ K</kbd></label><div class="filter-row" id="categoryFilters"><button class="filter-chip active" data-category="Semua">Semua resep</button><button class="filter-chip" data-category="Makanan utama">Makanan utama</button><button class="filter-chip" data-category="Camilan">Camilan</button><button class="filter-chip" data-category="Tradisional">Tradisional</button></div></div>
-      <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div><div class="empty-state" id="emptyState" hidden><span>✳</span><h3>Belum ketemu yang cocok.</h3><p>Coba kata kunci atau kategori yang lain, ya.</p><button class="button button-outline" id="clearSearch">Reset pencarian</button></div>
-    </section>
-    <section class="pantry-section" id="dapur">
-      <div class="pantry-art"><div class="pantry-orbit orbit-one"></div><div class="pantry-orbit orbit-two"></div><div class="pantry-emoji">🥬</div><span class="pantry-label label-one">PILIH BAHANMU</span><span class="pantry-label label-two">KAMI CARI IDE-NYA</span></div>
-      <div class="pantry-copy reveal"><p class="eyebrow">DAPUR PINTAR · ANTI BINGUNG</p><h2>Ada apa di kulkas?<br><em>Masak apa hari ini?</em></h2><p>Masukkan bahan yang kamu punya. Kami bantu temukan resep yang paling mendekati isi dapurmu—supaya bahan tidak terbuang sia-sia.</p><div class="ingredient-input"><input id="ingredientInput" type="text" placeholder="Contoh: telur, nasi, ayam..." aria-label="Masukkan bahan makanan"><button id="findByIngredients" class="button button-dark">Cari ide ↗</button></div><div class="ingredient-suggestions"><span>Coba:</span><button data-ingredient="telur">telur</button><button data-ingredient="ayam">ayam</button><button data-ingredient="nasi">nasi</button><button data-ingredient="tahu">tahu</button></div><p class="pantry-result" id="pantryResult" aria-live="polite"></p></div>
-    </section>
-    <section class="story-section" id="cerita"><div class="story-image reveal"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85" alt="Suasana dapur rumahan yang hangat" loading="lazy"><span>DI BALIK SETIAP HIDANGAN</span></div><div class="story-copy reveal"><p class="eyebrow">LEBIH DARI SEKADAR RESEP</p><h2>Setiap hidangan<br>menyimpan <em>kenangan.</em></h2><p>Kami percaya makanan adalah cara paling hangat untuk mengenal tempat, keluarga, dan tradisi. MADURA STORE hadir untuk merawat cerita itu—satu resep pada satu waktu.</p><a class="underlined-link" href="mailto:halo@madurastore.example?subject=Cerita%20dari%20dapur">Punya cerita untuk kami? <span>↗</span></a></div></section>
-    <section class="community-section"><div class="community-inner reveal"><p class="eyebrow">DAPUR SELALU TERBUKA</p><h2>Ada cerita rasa<br>yang ingin dibagikan?</h2><p>Kirim resep keluarga, cerita daerah, atau pertanyaan untuk tim kami.</p><form id="contactForm" class="contact-form"><input name="name" required maxlength="80" placeholder="Nama kamu" aria-label="Nama"><input name="email" type="email" required maxlength="120" placeholder="Alamat email" aria-label="Alamat email"><textarea name="message" required minlength="10" maxlength="1500" placeholder="Ceritakan sesuatu..." aria-label="Pesan"></textarea><button class="button button-light" type="submit">Kirim cerita <span>↗</span></button><p id="contactStatus" role="status"></p></form></div></section>
-  </main>
-  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">M.</span><span class="brand-name">MADURA <small>STORE · KULINER NUSANTARA</small></span></a><p>Merawat rasa, merayakan cerita. © <span id="year"></span> MADURA STORE.</p><a href="#">Kembali ke atas ↑</a></footer>
-  <aside class="drawer" id="shoppingDrawer" aria-hidden="true"><div class="drawer-backdrop" data-close-drawer></div><section class="drawer-panel"><div class="drawer-heading"><div><p class="eyebrow">DAPUR PERSIAPAN</p><h2>Daftar belanja</h2></div><button class="close-button" data-close-drawer aria-label="Tutup">×</button></div><p class="drawer-subtitle">Bahan dari resep yang ingin kamu coba, terkumpul di satu tempat.</p><div id="shoppingItems" class="shopping-items"></div><div class="drawer-actions"><button id="copyShopping" class="button button-dark">Salin daftar <span>↗</span></button><button id="clearShopping" class="text-action">Kosongkan</button></div></section></aside>
-  <dialog class="recipe-dialog" id="recipeDialog"><button class="dialog-close" id="closeRecipe" aria-label="Tutup detail">×</button><div id="recipeDetail"></div></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="src/app.js"></script>
-</body></html>
+    </header>
+    <main>
+      <section class="hero page-width" id="beranda" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="small-star" aria-hidden="true">✳</span> SELALU ADA ALASAN UNTUK MEMASAK</p>
+          <h1 id="heroTitle">Rasa yang akrab.<br>Cerita yang <em>baru.</em></h1>
+          <p class="hero-description">Dari resep rumahan sampai rasa yang bikin penasaran. Temukan inspirasi Nusantara untuk cerita berikutnya di meja makanmu.</p>
+          <div class="hero-actions"><a class="button button-dark" href="#jelajah">Temukan resep <span data-icon="arrow"></span></a><a class="text-link" href="#dapur">Punya bahan apa? <span data-icon="down"></span></a></div>
+          <div class="hero-note"><span class="note-line" aria-hidden="true"></span><p>Bahan sederhana. Langkah yang jelas.<br><strong>Masak enak, mulai dari rumah.</strong></p></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo"><img src="/images/nasi-goreng.jpg" alt="Nasi goreng dengan sayuran tersaji hangat di piring" width="1200" height="900" fetchpriority="high"></div>
+          <span class="hero-seal" aria-hidden="true">DIBUAT<br>DENGAN<br><i>rasa.</i></span>
+          <button class="hero-recipe" type="button" data-open="nasi-goreng"><span><small>IDE MASAK HARI INI</small><strong>Nasi Goreng Rumahan</strong><span>20 menit <i>·</i> Mudah dibuat</span></span><span class="round-arrow" data-icon="arrow"></span></button>
+          <span class="hero-volume">CATATAN DAPUR <b>VOL. 01</b></span>
+        </div>
+      </section>
+      <div class="values-strip"><div class="page-width"><span><b>01</b> Resep yang dekat di hati</span><span class="strip-star" aria-hidden="true">✳</span><span><b>02</b> Bahan dari dapur sendiri</span><span class="strip-star" aria-hidden="true">✳</span><span><b>03</b> Disimpan untuk nanti</span></div></div>
+      <section class="catalogue page-width section-space" id="jelajah" aria-labelledby="catalogueTitle">
+        <div class="section-heading"><div><p class="eyebrow">KOLEKSI RESEP</p><h2 id="catalogueTitle">Hari ini, mau<br>masak <em>apa?</em></h2></div><p>Tak perlu menunggu momen istimewa.<br>Mulai dari satu hidangan yang kamu suka.</p></div>
+        <div class="catalogue-tools">
+          <label class="search-box" for="recipeSearch"><span data-icon="search"></span><input id="recipeSearch" type="search" placeholder="Cari resep, daerah, atau bahan…" maxlength="100" autocomplete="off"><kbd aria-hidden="true">⌘ K</kbd><span class="sr-only">Cari resep</span></label>
+          <label class="sort-box" for="recipeSort">Urutkan <select id="recipeSort"><option value="recommended">Pilihan dapur</option><option value="time">Waktu tercepat</option><option value="name">Nama A–Z</option></select><span data-icon="chevron"></span></label>
+        </div>
+        <div class="filter-bar"><div class="filter-row" id="categoryFilters" aria-label="Kategori resep"><button class="filter-chip active" data-category="Semua" type="button" aria-pressed="true">Semua resep</button><button class="filter-chip" data-category="Makanan utama" type="button" aria-pressed="false">Makanan utama</button><button class="filter-chip" data-category="Tradisional" type="button" aria-pressed="false">Tradisional</button><button class="filter-chip" data-category="Camilan" type="button" aria-pressed="false">Camilan</button></div><button class="saved-filter" id="savedFilter" type="button" aria-pressed="false"><span data-icon="heart"></span> Tersimpan</button></div>
+        <div class="catalogue-status"><p id="resultCount" role="status">Menyiapkan koleksi resep…</p><button id="resetFilters" class="text-link" type="button" hidden>Reset filter <span aria-hidden="true">×</span></button></div>
+        <div class="active-pantry" id="activePantry" hidden></div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><span class="empty-symbol" aria-hidden="true">✳</span><h3 id="emptyTitle">Belum ketemu yang pas.</h3><p id="emptyDescription">Coba bahan, daerah, atau kata kunci lainnya.</p><button class="button button-dark" id="clearSearch" type="button">Jelajahi semua resep <span data-icon="arrow"></span></button></div>
+        <p class="catalogue-footnote"><span class="status-dot" aria-hidden="true"></span><span id="catalogueSource">Koleksi resep pilihan, siap dijelajahi.</span><button class="text-link" type="button" id="retryCatalogue" hidden>Coba perbarui</button><span class="small-print">Foto adalah inspirasi penyajian.</span></p>
+        <noscript><p>Aktifkan JavaScript untuk mencari resep, membaca langkah memasak, dan menyimpan daftar belanja.</p></noscript>
+      </section>
+      <section class="pantry-section" id="dapur" aria-labelledby="pantryTitle"><div class="page-width pantry-layout">
+        <div class="pantry-copy"><p class="eyebrow light-eyebrow">DARI YANG ADA, JADI ISTIMEWA</p><h2 id="pantryTitle">Isi dapurmu,<br>awal <em>idenya.</em></h2><p>Ada telur, nasi, atau sisa sayuran? Tulis bahan yang kamu punya. Kita cari resep yang paling cocok.</p><a class="pantry-link" href="#jelajah">Satu bahan bisa jadi awal yang enak. <span data-icon="arrow"></span></a></div>
+        <div class="pantry-card"><div class="pantry-card-top"><span class="pantry-icon" data-icon="leaf"></span><span>ASISTEN DAPURMU</span><span class="pantry-number">01</span></div><form id="pantryForm"><label for="ingredientInput">Apa yang ada di dapur?</label><textarea id="ingredientInput" rows="2" maxlength="300" placeholder="Contoh: ayam, bawang putih, kecap"></textarea><p class="input-hint">Pisahkan setiap bahan dengan koma.</p><div class="ingredient-suggestions"><span>Coba:</span><button type="button" data-ingredient="telur, nasi">Telur + nasi</button><button type="button" data-ingredient="ayam">Ayam</button><button type="button" data-ingredient="tahu">Tahu</button></div><button type="submit" class="button button-rust">Cari ide masak <span data-icon="arrow"></span></button><p id="pantryResult" class="pantry-result" role="status"></p></form></div>
+      </div></section>
+      <section class="story-section page-width section-space" id="cerita" aria-labelledby="storyTitle"><div class="story-visual"><img src="/images/dapur.jpg" alt="Suasana memasak bersama di dapur" loading="lazy" width="1000" height="750"><span class="story-caption"><span aria-hidden="true">✳</span> TEMPAT CERITA BERMULA</span></div><div class="story-copy"><p class="eyebrow">CERITA DI SETIAP RASA</p><h2 id="storyTitle">Yang dirindukan,<br>kadang sesederhana<br><em>masakan rumah.</em></h2><p>Bau bawang yang ditumis. Suara wajan dari dapur. Meja kecil yang selalu cukup untuk berbagi.</p><p>Madura Store adalah tempat mengumpulkan rasa-rasa itu. Sebuah jurnal resep Nusantara untuk siapa pun yang ingin memasak, mencoba, dan pulang lewat rasa.</p><a class="text-link" href="#kontak">Bagikan cerita dapurmu <span data-icon="arrow"></span></a></div></section>
+      <section class="contact-section" id="kontak" aria-labelledby="contactTitle"><div class="page-width contact-layout"><div><p class="eyebrow">DAPUR KAMI TERBUKA</p><h2 id="contactTitle">Punya cerita<br>yang <em>lezat?</em></h2><p>Resep keluarga, kenangan dari daerahmu, atau saran untuk koleksi ini. Kami ingin mendengarnya.</p><p class="contact-note">Nama, email, dan ceritamu dikirim untuk menanggapi pesan. Belum siap mengirim? Simpan draf di perangkat ini.</p></div><form id="contactForm" class="contact-form"><div class="form-row"><label>Nama kamu<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Nama lengkap"></label><label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="nama@email.com"></label></div><label>Ceritamu<textarea name="message" required minlength="10" maxlength="1500" rows="4" placeholder="Mulai dengan satu cerita dari dapurmu…"></textarea></label><div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="form-actions"><button class="button button-dark" id="sendMessage" type="submit">Kirim cerita <span data-icon="arrow"></span></button><button class="text-link" id="saveDraft" type="button">Simpan draf</button></div><p id="contactStatus" class="form-status" role="status"></p></form></div></section>
+    </main>
+    <footer class="site-footer page-width"><div class="footer-top"><a class="brand" href="#beranda"><span class="brand-mark" aria-hidden="true">m.</span><span>madura store<small>JURNAL RASA NUSANTARA</small></span></a><p>Merawat rasa.<br>Merayakan cerita.</p><a class="back-top" href="#beranda">Kembali ke atas <span data-icon="up"></span></a></div><div class="footer-bottom"><span>© <span id="year"></span> Madura Store. Dibuat dengan rasa.</span><span>Favorit & daftar belanja tersimpan di perangkat ini.</span><button type="button" class="text-link" id="openCredits">Kredit foto</button></div></footer>
+    <dialog class="recipe-dialog" id="recipeDialog" aria-labelledby="recipeTitle"><button class="dialog-close icon-button" id="closeRecipe" type="button" aria-label="Tutup detail resep"><span data-icon="close"></span></button><div id="recipeDetail"></div></dialog>
+    <dialog class="shopping-dialog" id="shoppingDialog" aria-labelledby="shoppingTitle"><div class="drawer-heading"><div><p class="eyebrow">PERSIAPAN SEBELUM MEMASAK</p><h2 id="shoppingTitle">Daftar <em>belanja.</em></h2></div><button class="icon-button" id="closeShopping" type="button" aria-label="Tutup daftar belanja"><span data-icon="close"></span></button></div><p class="drawer-subtitle">Bahan pilihanmu, terkumpul di sini. Centang yang sudah ada di dapur.</p><div class="shopping-progress" id="shoppingProgress" role="status"></div><div id="shoppingItems" class="shopping-items"></div><form id="shoppingForm" class="shopping-add"><label class="sr-only" for="shoppingInput">Tambah bahan belanja</label><input id="shoppingInput" maxlength="250" placeholder="Tambahkan bahan lain…" required><button class="icon-button" type="submit" aria-label="Tambah bahan"><span data-icon="plus"></span></button></form><div class="drawer-actions"><button class="button button-dark" id="copyShopping" type="button">Salin daftar <span data-icon="copy"></span></button><button class="text-link" id="clearShopping" type="button">Kosongkan</button></div><div class="clear-confirm" id="clearConfirm" hidden><p>Kosongkan semua bahan dalam daftar?</p><button class="button button-rust" id="confirmClear" type="button">Ya, kosongkan</button><button class="text-link" id="cancelClear" type="button">Batal</button></div><p class="drawer-footer">Daftar tersimpan otomatis di browser ini.</p></dialog>
+    <dialog class="credits-dialog" id="creditsDialog" aria-labelledby="creditsTitle"><div class="drawer-heading"><h2 id="creditsTitle">Kredit foto</h2><button class="icon-button" id="closeCredits" type="button" aria-label="Tutup kredit foto"><span data-icon="close"></span></button></div><p>Foto memperlihatkan inspirasi penyajian; hasil masakanmu dapat berbeda. Aset disertakan bersama situs agar koleksi tidak bergantung pada layanan gambar eksternal.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Sat%C3%A9_ayam_(1).jpg" target="_blank" rel="noreferrer">Sate ayam</a> — Bangrapip, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Makanan_Ketoprak.jpg" target="_blank" rel="noreferrer">Ketoprak</a> — Astari28. <a href="https://commons.wikimedia.org/wiki/File:Pempek_dan_Mi.jpg" target="_blank" rel="noreferrer">Pempek</a> — Fhikri Latifi. Keduanya <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Pepes_ayam.jpg" target="_blank" rel="noreferrer">Pepes ayam</a> — Azilaahmat, CC BY-SA 4.0.</li><li><a href="https://commons.wikimedia.org/wiki/File:Sayur_lodeh.JPG" target="_blank" rel="noreferrer">Sayur lodeh</a> — Midori, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>.</li><li>Nasi goreng dan suasana dapur — <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash License</a>. Identitas sumber dicatat di <a href="https://github.com/Torrayz/Torrayz.github.io/blob/master/docs/ASSETS.md" target="_blank" rel="noreferrer">dokumentasi aset</a>.</li></ul></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

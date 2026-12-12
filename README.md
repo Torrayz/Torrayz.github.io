@@ -1,76 +1,89 @@
-<div align="center">
+# Madura Store
 
-# MADURA STORE
-### Cerita di Setiap Rasa.
+**Rasa yang akrab. Cerita yang baru.**
 
-**A modern culinary discovery experience inspired by the warmth of Indonesian kitchens.**
+A complete Indonesian recipe journal built with vanilla JavaScript and Vite. Discover familiar food, find a recipe from the ingredients you have, save favorites, and prepare a shopping list. The interface uses warm paper tones, forest green, terracotta, editorial typography, and locally bundled food photography.
 
-![Status](https://img.shields.io/badge/status-modern%20rebuild-c65b38) ![Stack](https://img.shields.io/badge/stack-Vite%20%7C%20JavaScript-26382f) ![Database](https://img.shields.io/badge/backend-Supabase-3ecf8e)
+## Run locally
 
-</div>
+Requires **Node.js 22+** and npm.
 
-## ✦ Tentang
-MADURA STORE mengembangkan katalog makanan sederhana menjadi pengalaman eksplorasi kuliner Nusantara: resep, cerita daerah, pencarian, pencocokan bahan, favorit, daftar belanja, dan pesan kontak.
-
-## ✦ Fitur
-- Cari resep berdasarkan nama, daerah, deskripsi, atau bahan.
-- Filter kategori makanan utama, camilan, dan tradisional.
-- Detail bahan dan langkah memasak.
-- Favorit dan daftar belanja lokal di browser.
-- Smart Pantry untuk mencari resep dari bahan yang tersedia.
-- Bagikan resep melalui Web Share API atau clipboard.
-- Kontak tersimpan di Supabase.
-- Katalog mengambil resep terbit dari Supabase; seed lokal menjadi fallback.
-- Responsive layout, reveal motion, hover transitions, reduced-motion support.
-
-## ✦ Tech stack
-Vite, vanilla JavaScript ES modules, CSS, Supabase JS, PostgreSQL, RLS, Supabase Storage, GitHub Pages.
-
-## ✦ Local development
-Requires Node.js 20.9+ and npm.
 ```bash
-npm install
+npm ci
 npm run dev
-npm test
-npm run build
-npm run preview
 ```
 
-## ✦ Supabase
-The app connects to the shared project `torray-workspace`:
-- Project ref: `ndusjwlcvdovdjmivxkj`
-- Region: Singapore
-- Public project URL and publishable key are configured in `src/lib/supabase.js`.
+```bash
+npm test          # Domain, persistence, validation, and recipe-data regressions
+npm run build    # Production output in dist/
+npm run preview  # Preview the production build
+```
 
-Only a publishable key is used in browser code. No service-role or secret key is included in the repository.
+The published user site is intended for the root of `https://torrayz.github.io/`. `vite.config.js` preserves the original HTML URLs in the production build.
 
-### Database model
-- `recipes`: public read for published recipes; draft and management access requires MADURA_STORE membership.
-- `contact_messages`: public insert; read access restricted to MADURA_STORE owner/admin.
-- `recipe_favorites`: private to each authenticated user.
-- `app_memberships`: operator-managed roles for each application.
-- `student_records`: private to the authenticated account owner.
-- `student_audit_log`: append-only database-generated record history, readable by the owner.
+## What works
 
-Recipe image storage uses the `madura-recipe-images` public bucket. Upload/delete operations require a MADURA_STORE membership.
+| Area | Behavior |
+| --- | --- |
+| Recipe collection | Search by multiple words across recipe, region, description, and ingredients; category filters; fastest/name sorting; useful empty states and one-click reset |
+| Saved recipes | Favorites persist locally, remain active while searching/filtering, and synchronize across tabs |
+| Ingredient finder | Comma-separated ingredients are de-duplicated and matched against actual ingredients; results rank by match count, then cooking time |
+| Recipe details | Ingredient quantities, cooking instructions, estimated time, portions when known, cooking tips, and photo credits |
+| Cooking checklist | Step completion persists per recipe, with a progress indicator and reset |
+| Sharing and printing | Each recipe has a deep link such as `/#resep=nasi-goreng`; native sharing, clipboard fallback, selectable link fallback, and a print layout |
+| Shopping list | Add a recipe's ingredients or custom items, prevent duplicates, check off items, remove one item, confirm clearing the list, and copy/download the list |
+| Contact | Validated submit, pending/error/success states, timeout, double-submit prevention, and optional explicit local draft saving; only a successful backend response shows “received” |
+| Resilience | Six bundled recipes and local photographs render immediately; remote catalogue failure does not block search, favorites, cooking, or shopping |
+| Accessibility | Semantic landmarks, skip link, labeled controls, pressed/expanded states, native focus-trapped dialogs, Escape dismissal, visible focus, and reduced-motion support |
+| Mobile | Responsive navigation, two-column compact recipe grid, full-screen recipe details, and an accessible shopping drawer |
 
-### Security and setup
-The SQL migrations are in `supabase/migrations/` and have been applied to the dedicated project. RLS is enabled for all application tables. Do not add a service-role key to frontend environment variables.
+Favorites, cooking progress, shopping items, and explicitly saved contact drafts remain in **this browser**. They are not synced to a user account. Clearing browser data removes them. Corrupt or blocked local storage safely falls back to in-memory state.
 
-The MADURA_STORE admin role is intentionally not self-assignable from the public client. Assign an initial owner through a trusted operator process before enabling the content-management UI.
+## Data connection
 
-## ✦ Design principles
-Warm editorial identity: cream, forest green, and terracotta. Mobile-first ergonomics, purposeful motion, semantic HTML, keyboard-friendly dialogs, and reduced-motion support.
+The original public client connection to the `torray-workspace` Supabase project is retained for compatibility. The app only reads published rows from `recipes` and submits user-approved contact form data to `contact_messages`. It makes **no administration or recipe-editing requests**.
 
-## ✦ Roadmap
-- [x] Modern responsive culinary landing and catalogue
-- [x] Search, category filters, recipe detail, favorites
-- [x] Ingredient matcher and shopping list
-- [x] Supabase public recipe read and contact insert
-- [x] Shared project schema, RLS, Storage bucket
-- [ ] Trusted MADURA_STORE owner provisioning and secure content studio
-- [ ] Persist favorites to Supabase for signed-in users
-- [ ] Rate-limit public contact submissions
-- [ ] Browser E2E and accessibility audit
+The project URL and publishable client key are public browser configuration, not database administration credentials. Optional `.env.local` overrides:
 
-**Status:** connected frontend and Supabase schema. Admin provisioning and full production QA remain outstanding.
+```dotenv
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+VITE_OFFLINE_MODE=false
+```
+
+Use `VITE_OFFLINE_MODE=true` for a deterministic local catalogue without any Supabase requests. The contact form will explain that sending is unavailable; draft saving still works. No fake contact success is displayed.
+
+Published records are validated before joining the local catalogue. Records with malformed ingredient/step arrays cannot break rendering. An exact content baseline of the six original public seed rows is stored in `src/data/published-baseline.js`. Unchanged prototype rows use the complete bundled editorial versions. If an editor changes a published row, that remote content is honored; new slugs extend the collection. An unchanged original image URL still receives its bundled, attributed photo upgrade, while an explicitly changed HTTPS image URL is honored. Invalid/failed images have a local fallback.
+
+See [database setup](docs/SUPABASE_SETUP.md) and [architecture](docs/ARCHITECTURE.md) for the exact contract. The repository does not prove the deployed database's full RLS state, membership provisioning, or anti-spam controls. This change does not apply migrations or modify live data.
+
+## Deploy
+
+- Pull requests into `master` and other branch pushes run tests and the production build in `ci.yml`.
+- A push to `master` runs the Pages build, then deploys the verified `dist/` artifact.
+- Pages must use **GitHub Actions** as its source in repository settings.
+- Optional repository variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_OFFLINE_MODE` override the defaults at build time. Secrets/service-role keys must never be put in `VITE_*` variables.
+- No deployment or database setting is changed by building this branch.
+
+## Legacy links
+
+`home.html`, `produk.html`, `contak.html`, and the five original `assets/makanan/*.html` URLs redirect to the appropriate modern section or recipe. An informative `404.html` returns visitors to the collection. The broken Studio link and placeholder email have been removed; this is a finished public recipe experience, without an unfinished admin screen.
+
+## Project structure
+
+```text
+src/app.js              UI state and event handling
+src/styles.css          Responsive design system and print styles
+src/data/recipes.js      Complete local recipe collection
+src/lib/domain.js       Pure search, matching, validation, and storage helpers
+src/lib/supabase.js     Public client configuration
+public/images/         Bundled food photography
+public/404.html         Missing-page fallback
+supabase/migrations/   Existing schema reference, not auto-applied
+```
+
+## Photography and verification
+
+Attributions and license links are in the site's **Kredit foto** dialog and [ASSETS.md](docs/ASSETS.md). Wikimedia photographs retain their original licenses. No paid stock assets are required.
+
+[QA.md](docs/QA.md) records the verification scope and repeatable manual checks. Estimated recipe times are guidance; cooking equipment and ingredient sizes can change the required time.
